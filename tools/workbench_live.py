@@ -270,7 +270,8 @@ def _installed_chromium() -> str | None:
     root = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
     if not root:
         return None
-    found = sorted(glob.glob(os.path.join(root, "chromium-*", "chrome-linux", "chrome")))
+    # Builds before 1200 unpack to chrome-linux/, later ones to chrome-linux64/.
+    found = sorted(glob.glob(os.path.join(root, "chromium-*", "chrome-linux*", "chrome")))
     return found[-1] if found else None
 
 
